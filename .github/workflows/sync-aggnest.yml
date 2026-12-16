@@ -1,0 +1,33 @@
+name: One-time upstream synchronization
+on:
+  push:
+    branches: [sync-aggnest-2026-12-16]
+    paths: ['.github/workflows/sync-aggnest.yml']
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Synchronize verified upstream snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git fetch https://github.com/AGGNEST/misk.git main
+          old=$(git rev-parse origin/main)
+          source=$(git rev-parse FETCH_HEAD)
+          test "$old" = 'bc3d45769b97b28d7bd3d3f6215488356afe31ff'
+          test "$source" = 'b176d57297bb679306c00116bfbe26a5a8f293e9'
+          test "$(git rev-parse "$source^{tree}")" = 'f28b6d77792536ff7c57f62eca2730f9683cb35b'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          new=$(printf '%s\n' 'Synchronize Easy English from AGGNEST/misk main' | git commit-tree "$source^{tree}" -p "$old" -p "$source")
+          test "$(git rev-parse "$new^{tree}")" = "$(git rev-parse "$source^{tree}")"
+          git push origin "$new:refs/heads/main"
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$new"
+          echo "Verified matching tree: $(git rev-parse "$new^{tree}")"
