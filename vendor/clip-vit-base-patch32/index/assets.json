@@ -1,0 +1,1 @@
+{"model":"CLIP ViT-B/32","source":"Xenova/clip-vit-base-patch32","dimensions":512,"labels":{"bytes":4230,"expandedBytes":13228,"parts":[{"name":"labels-00.bin","bytes":4230}]},"index":{"bytes":284331,"expandedBytes":481792,"parts":[{"name":"index-00.bin","bytes":284331}]}}

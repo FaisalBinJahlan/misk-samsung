@@ -1,0 +1,72 @@
+{
+ "alpha": 0.7,
+ "results": {
+  "0.0": {
+   "not trained": 66.7,
+   "trained (first 98)": 62.2,
+   "trained (new 102)": 44.4,
+   "all": 56.7
+  },
+  "0.1": {
+   "not trained": 66.7,
+   "trained (first 98)": 64.4,
+   "trained (new 102)": 51.1,
+   "all": 60.0
+  },
+  "0.2": {
+   "not trained": 60.0,
+   "trained (first 98)": 66.7,
+   "trained (new 102)": 53.3,
+   "all": 60.0
+  },
+  "0.3": {
+   "not trained": 56.7,
+   "trained (first 98)": 68.9,
+   "trained (new 102)": 60.0,
+   "all": 62.5
+  },
+  "0.4": {
+   "not trained": 53.3,
+   "trained (first 98)": 71.1,
+   "trained (new 102)": 60.0,
+   "all": 62.5
+  },
+  "0.5": {
+   "not trained": 53.3,
+   "trained (first 98)": 77.8,
+   "trained (new 102)": 66.7,
+   "all": 67.5
+  },
+  "0.6": {
+   "not trained": 53.3,
+   "trained (first 98)": 77.8,
+   "trained (new 102)": 71.1,
+   "all": 69.2
+  },
+  "0.7": {
+   "not trained": 56.7,
+   "trained (first 98)": 82.2,
+   "trained (new 102)": 71.1,
+   "all": 71.7
+  },
+  "0.8": {
+   "not trained": 56.7,
+   "trained (first 98)": 82.2,
+   "trained (new 102)": 71.1,
+   "all": 71.7
+  },
+  "0.9": {
+   "not trained": 53.3,
+   "trained (first 98)": 82.2,
+   "trained (new 102)": 73.3,
+   "all": 71.7
+  },
+  "1.0": {
+   "not trained": 50.0,
+   "trained (first 98)": 86.7,
+   "trained (new 102)": 73.3,
+   "all": 72.5
+  }
+ },
+ "photos": 120
+}

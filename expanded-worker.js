@@ -60,8 +60,8 @@ async function recognize(pixels) {
   try {
     const embedding = output.data;
     const imageNorm = Math.hypot(...embedding);
-    let bestIndex = -1;
-    let bestScore = -Infinity;
+    // let bestIndex = -1;
+    // let bestScore = -Infinity;
     const levelBest = new Map();
     // The three highest-scoring words, kept for measurement (shown with ?debug=1).
     const top = [];
@@ -70,10 +70,10 @@ async function recognize(pixels) {
       let similarity = 0;
       for (let j = 0; j < dimensions; j++) similarity += vectors[base + j] * embedding[j];
       const score = similarity * inverseNorms[i] / imageNorm;
-      if (score > bestScore) {
+      /*if (score > bestScore) {
         bestIndex = i;
         bestScore = score;
-      }
+      }*/
       const best = levelBest.get(levels[i]);
       if (!best || score > best.score) levelBest.set(levels[i], { index: i, score });
       if (top.length < 3 || score > top[2].score) {
@@ -82,18 +82,54 @@ async function recognize(pixels) {
         if (top.length > 3) top.pop();
       }
     }
-    const candidates = top.map(({ word, level, score }) => ({ word, level, score: Math.round(score * 1000) / 1000 }));
+    const candidates = top.map(({ word, level, score }) => ({
+  word,
+  level,
+  score: Math.round(score * 1000) / 1000
+}));
+
+const levelCandidates = [...levelBest.entries()]
+  .map(([level, candidate]) => ({
+    word: labels[candidate.index],
+    level,
+    score: Math.round(candidate.score * 1000) / 1000
+  }))
+  .sort((a, b) => a.level - b.level);
+
+
     // Cosine similarity is a heuristic, not a probability or a safety rating.
-    if (bestScore < minScore) return { label: "", top: candidates };
-    for (const level of [...levelBest.keys()].sort((a, b) => a - b)) {
-      const { index, score } = levelBest.get(level);
-      if (score >= minScore && score >= bestScore - levelMargin) return { label: labels[index], top: candidates };
-    }
-    return { label: labels[bestIndex], top: candidates };
-  } finally {
-    input.dispose();
-    output.dispose();
-  }
+const bestCandidate = [...levelBest.entries()].reduce(
+  (best, [level, candidate]) =>
+    !best || candidate.score > best.score
+      ? { ...candidate, level }
+      : best,
+  null
+);
+
+// No sufficiently reliable candidate.
+if (!bestCandidate || bestCandidate.score < minScore) {
+  return {
+    label: "",
+    status: "unknown",
+    top: candidates,
+    levelCandidates
+  };
+}
+
+// Recognize the best word, regardless of its educational level.
+return {
+  label: labels[bestCandidate.index],
+  status: "recognized",
+  detectedLevel: bestCandidate.level,
+  top: candidates,
+  levelCandidates
+};
+
+} finally {
+  input.dispose();
+  output.dispose();
+}
+
 }
 
 self.onmessage = async ({ data }) => {
